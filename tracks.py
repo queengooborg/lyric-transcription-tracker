@@ -186,9 +186,10 @@ class TrackTableView(QTableView):
 		i = 0
 		for row in self.model.rows:
 			complete = True
-			for site in LYRIC_SITES.keys():
-				if row[site] != "Complete":
-					complete = False
+			if not row["Instrumental"]:
+				for site in LYRIC_SITES.keys():
+					if row[site] != "Complete":
+						complete = False
 
 			if complete:
 				self.hideRow(i)
